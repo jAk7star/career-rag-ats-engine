@@ -16,6 +16,15 @@ Esta habilidade opera o **CV ATS Intelligence Engine** e o gerador de conteúdo 
 2. **Leitura Estrita da Base RAG Local (`data/master_profile.json`):**
    - Sempre leia `data/master_profile.json` antes de gerar currículos, análises de vagas ou artigos técnicos.
 
+3. **Precisão Técnica & Anti-Exagero (ML, Retrieval e Métricas):**
+   - **Termos autorizados (com evidência pública no GitHub):** `Applied AI (LLMs & JSON-RAG)`, `Vector Embeddings & Semantic Retrieval (ChromaDB)`, `Supervised Tabular Baseline (scikit-learn: LogisticRegression, RandomForestClassifier — em dados sintéticos)`, `Data Engineering & Star Schema ETL (FastAPI, Pydantic v2, SQLAlchemy, Pandas)`.
+   - **Termos PROIBIDOS sem nova evidência de código no GitHub:** `Deep Learning`, `Fine-tuning`, `PyTorch`, `TensorFlow`, `XGBoost`, `LightGBM`, `FAISS`, `throughput em produção (req/s)` ou `% de economia de tokens (FinOps)` não medidos.
+   - **Ressalvas obrigatórias ao citar números:**
+     - `controlling-semantic-retrieval-benchmark`: informar sempre que `n = 10` perguntas curadas (amostra pequena).
+     - `An-lise-de-Insights-Logs-de-App-Banc-ria-`: informar que os `1.200` logs são simulados (nunca usar "produção bancária real" nem "ai-banking-log-diagnostics").
+     - `Analise-risco-apostas-clientes-inadimplentes`: informar que os `5.000` perfis são sintéticos gerados por regra fixa (`> 15%`), citar o teto de Bayes (`Brier 0,1091`) ao reportar `scikit-learn` e nunca afirmar que o modelo "prova" risco de crédito real.
+     - `game-saas-telemetry-etl-api`: informar validação em lotes sintéticos de `2.000` eventos, sem alegar carga/throughput não testados.
+
 ---
 
 ## Fluxo 1: Análise de Vaga e Geração de Currículo ATS (Multi-Layer Pipeline)

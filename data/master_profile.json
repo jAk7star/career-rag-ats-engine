@@ -39,27 +39,58 @@
         "ReportLab",
         "Guardrails"
       ],
-      "description": "Arquitetura de Local JSON-RAG e Engenharia de Prompt em 5 camadas (Parser, Matching, Scoring deterministico 0-100, Otimizacao e Compilacao ATS em PDF/DOCX) com Negative Constraints estritas para eliminacao total de alucinacoes em LLMs ao adaptar curriculos."
+      "description": "Motor de compilação e engenharia de contexto em 5 camadas (Parser, Matching, Scoring 0-100, Otimização e Exportação ATS em PDF/DOCX) operando sobre JSON factual isolado (Single Source of Truth) com Negative Constraints explícitas para evitar afirmações sem evidência no repositório."
     },
     {
-      "name": "Diagnóstico de Logs Bancários via IA (ai-banking-log-diagnostics)",
+      "name": "Controlling Semantic Retrieval Benchmark (controlling-semantic-retrieval-benchmark)",
       "technologies": [
         "Python",
-        "Google Gemini",
-        "Engenharia de Prompt",
-        "Observabilidade"
+        "ChromaDB",
+        "Pydantic v2",
+        "google-genai",
+        "pytest"
       ],
-      "description": "Estruturação avançada de prompts e automação para leitura e diagnóstico de mais de 1.200 logs operacionais brutos de aplicativo bancário, identificando anomalias, picos de latência (>7.000 ms), timeouts em transações PIX e falhas de autenticação com controle rigoroso de consumo de tokens."
+      "description": "Benchmark A/B de Information Retrieval sobre n=10 perguntas ambíguas de Controladoria comparando busca vetorial pura (cosseno) vs. busca híbrida com filtro de metadados semânticos em ChromaDB (sem FAISS). Resultado medido: Recall@2 passou de 90,0% (9/10) para 100,0% (10/10) e erro de troca de período fiscal/unidade caiu de 10,0% para 0% nesse conjunto. Limitação: amostra curada pequena (n=10), sem validação estatística em escala de produção."
     },
     {
-      "name": "Simulador e Modelagem de Risco Financeiro (Impacto Bets / credit-risk-synthetic-model)",
+      "name": "Banking App Log Insights & SRE Observability Pipeline (An-lise-de-Insights-Logs-de-App-Banc-ria-)",
+      "technologies": [
+        "Python",
+        "google-genai",
+        "Pydantic v2",
+        "Regex",
+        "openpyxl",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "description": "Pipeline ETL + observabilidade determinística + diagnóstico via Google Gemini (Structured Outputs com fallback offline determinístico) sobre 1.202 linhas brutas simuladas (2 vazias descartadas -> 1.200 eventos válidos; 0 duplicatas de ticket_id). Repara 1.014 registros com mojibake UTF-8/Latin-1, sinaliza 36 (3,0%) feedbacks vazios e calcula percentis reais (ex.: Pix com 414 eventos, 48,5% de não-sucesso, p95 de 7.002 ms e máx. de 7.835 ms). Limitação: dados simulados (banco_logs_simulados_1200.xlsx) e sem benchmark percentual de economia de tokens."
+    },
+    {
+      "name": "Game & SaaS Telemetry ETL API (game-saas-telemetry-etl-api)",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Pydantic v2",
+        "Pandas",
+        "SQLAlchemy",
+        "SQL (Star Schema)",
+        "Docker Compose",
+        "pytest",
+        "Ruff"
+      ],
+      "description": "API RESTful de ingestão idempotente (deduplicação por event_id) com validação Pydantic v2, sanitização local (SHA-256 com salt, máscara IPv4 /24 e regex para PII), conector Firestore dual-mode e persistência em Star Schema (dim_tenants, dim_products, dim_users, fact_telemetry_events) para consultas de DAU/MAU, latência P95 e retenção. Coberto por 10 testes em pytest e validado em lotes sintéticos de 2.000 eventos (sem benchmark de carga em produção)."
+    },
+    {
+      "name": "Análise de Risco de Apostas e Inadimplência — Impacto Bets (Analise-risco-apostas-clientes-inadimplentes)",
       "technologies": [
         "Python",
         "Pandas",
         "NumPy",
-        "ETL"
+        "scikit-learn",
+        "Power BI",
+        "Power Query"
       ],
-      "description": "Desenvolvimento de pipeline ETL de ponta a ponta para geração e processamento de 5.000 perfis sintéticos, analisando o impacto de plataformas de apostas na inadimplência e risco de crédito."
+      "description": "Simulação sintética de 5.000 perfis (seed=42; regra fixa >15% da renda -> P(default)=0,75 vs. 0,10) com dashboard no Power BI e baseline supervisionado auditável em scikit-learn (ml_baseline.py, split estratificado 80/20). No teste (n=1.000, taxa positiva 24,0%): LogisticRegression atingiu ROC-AUC 0,8009 / Brier 0,1311 / Acurácia 0,8190; RandomForestClassifier atingiu ROC-AUC 0,8075 / Brier 0,1106 / Acurácia 0,8680 vs. teto teórico de Bayes (ROC-AUC 0,8039 / Brier 0,1091 / Acurácia 0,8710). Limitação: dados 100% sintéticos — métricas refletem aderência ao gerador, não poder preditivo em crédito real."
     },
     {
       "name": "Pipelines de Sanitização Zero-Exposure e Dashboards (SupplyQ Pharma / Pfizer e Porsche Sales)",
